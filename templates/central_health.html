@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Graph and Pie Chart - LearnAnalysis</title>
+    <link href="{{url_for('static', filename='css/style2.css')}}"
+    rel="stylesheet"/>
+    <link href="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.css" rel="stylesheet" type="text/css">
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-center">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Learn Analyses ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="{{ url_for('central_basket') }}">Learn Central Tendencies</a></li>
+                <li><a href="{{ url_for('central_health') }}">Learn Bar Graphs & Pie Charts</a></li>
+                <li><a href="{{ url_for('scatter_line_hist') }}">Learn Scatter Plot, Line Graph & Histogram</a></li>
+                <li><a href="{{ url_for('regression_classification') }}">Learn Regression & Classification</a></li>
+            </ul>
+        </li>
+
+        <li><a href="{{ url_for('index') }}">Generate Analyses</a></li>
+        <li><a href="{{ url_for('quiz') }}">Quiz Yourself</a></li>
+    </ul>
+</nav>
+    <h1>Bar Graph and Pie Chart</h1>
+    <p>
+        We once again now Lebron's scoring data for a few seasons. Let's say we want to compare his points per game across these seasons.
+        The simple solution might seem to be to just check each number and compare, but this can be tedious, especially for a large
+        number of observations. So instead, if we were to visualize the data, it would be much easier to perform this comparison.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Season</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row['Season'] }}</td>
+                <td>{{ row['PTS'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>Data From BasketballReference</p>
+    <h2>Bar Graph</h2>
+    <p>
+        A bar graph is used when we want to compare the actual values of various items. So let's try this with our data. Each bar 
+        corresponds to a particular season (as shown on the x-axis). The length of the bar indicates the points per game for a
+        particular season, the value of which can be inferred by looking at the y-axis.        
+    </p>
+    <video autoplay loop muted playsinline width="800">
+        <source src="{{ url_for('static', filename='videos/bar_graph_tutorial.gif.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p>
+        Looking at the graph, we can see that Lebron had his best scoring season in __, averaging __ points per game (since it's the 
+        longest bar). We can also see some trends in his performance over these years.
+    </p>
+    <h2>Pie Chart</h2>
+    <p>
+        Now, the bar graph was good at comparing actual values, but what if we wanted to compare their proportions? That is, what if
+        we wanted to comapre them as parts of a whole? In such a case, we use a pie chart. The pie chart is a circular representation 
+        of our data and indicates to use the percentage proportion of a data point when summing up all the data points together. Each 
+        part of the circle is calculated by taking the data point's percentage as part of the sum of the data points and multiplying that
+        with 360 to get an angle for the associated segment in the pie chart.
+    </p>
+    <video autoplay loop muted playsinline width="800">
+        <source src="{{ url_for('static', filename='videos/pie_chart_tutorial.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p>
+        From the pie chart, we can see that on the whole, Lebron's points per game across these seasons is relatively evenly spread.
+        However, the 2021-22 season holds the highest proportion with 30.3 points per game.
+    </p>
+    <h2>TRY IT YOURSELF!</h2>
+    <form method="POST" id="form">
+        <div style="margin-bottom: 15px;">
+            <label for="bar_names">Enter Comma Seperated Categorical Data: </label>
+            <input type="text" name="bar_names" id="bar_names">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label for="bar_values">Enter Comma Seperated Numerical Data: </label>
+            <input type="text" name="bar_values" id="bar_values">
+        </div>
+        <button type="submit">Submit Data</button>
+    </form>
+    <!-- Bar Chart Section -->
+    {% if bar_div %}
+        <h3>Bar Chart</h3>
+        <div id="bar-chart" class="chart-container">
+            {{ bar_div|safe }}
+        </div>
+    {% endif %}
+
+    <!-- Pie Chart Section -->
+    {% if pie_div %}
+        <h3>Pie Chart</h3>
+        <div id="pie-chart" class="chart-container">
+            {{ pie_div|safe }}
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <p id="error-msg" style="color:red;">{{ error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+    {% endif %}
+
+    <!-- Bokeh scripts must come AFTER the divs -->
+    {% if bar_script %}
+        {{ bar_script|safe }}
+    {% endif %}
+    
+    {% if pie_script %}
+        {{ pie_script|safe }}
+    {% endif %}
+    {% if (bar_div is not none and bar_script is not none and pie_div is not none and pie_script is not none) or error %}
+    <script>
+        window.onload = function() {
+            document.getElementById("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+    </script>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnAnalysis</title>
+    <link href="{{url_for('static', filename='css/style2.css')}}"
+    rel="stylesheet"/>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-center">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Learn Analyses ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="{{ url_for('central_basket') }}">Learn Central Tendencies</a></li>
+                <li><a href="{{ url_for('central_health') }}">Learn Bar Graphs & Pie Charts</a></li>
+                <li><a href="{{ url_for('scatter_line_hist') }}">Learn Scatter Plot, Line Graph & Histogram</a></li>
+                <li><a href="{{ url_for('regression_classification') }}">Learn Regression & Classification</a></li>
+            </ul>
+        </li>
+
+        <li><a href="{{ url_for('index') }}">Generate Analyses</a></li>
+        <li><a href="{{ url_for('quiz') }}">Quiz Yourself</a></li>
+    </ul>
+</nav>
+    <h1 class="page-title">Welcome to LearnAnalysis!</h1>
+
+<p class="intro-text">
+    Where involved learning meets practical application, LearnAnalysis helps you master the fundamentals of 
+    data analytics! Our goal is to make the data analysis process intuitive and accessible to learners of all backgrounds.
+</p>
+
+
+<!--       4 Feature Cards           -->
+
+<section class="card-section">
+
+    <div class="feature-card">
+        <h3>Learn Central Tendencies</h3>
+        <p>Understand the foundational measures of data — mean, median, and mode — with intuitive animations.</p>
+        <a href="{{ url_for('central_basket') }}" class="hero-button">Explore</a>    </div>
+
+    <div class="feature-card">
+        <h3>Learn Bar Graphs & Pie Charts</h3>
+        <p>Learn how visualizations can simplify comparisons and proportions across real-world datasets.</p>
+        <a href="{{ url_for('central_health') }}" class="hero-button">Explore</a>
+    </div>
+
+    <div class="feature-card">
+        <h3>Learn Scatter, Line Graph & Histogram</h3>
+        <p>See how relationships, trends, and distributions are revealed through powerful graphing tools.</p>
+        <a href="{{ url_for('scatter_line_hist') }}" class="hero-button">Explore</a>
+    </div>
+
+    <div class="feature-card">
+        <h3>Learn Regression & Classification</h3>
+        <p>Understand how machines predict future values and categorize data using real NBA datasets.</p>
+        <a href="{{ url_for('regression_classification') }}" class="hero-button">Explore</a>
+    </div>
+
+</section>
+
+
+<!--                   Generate Analyses Section               -->
+
+<section class="hero-generate">
+    <h2>Generate Analyses</h2>
+    <p>
+        Upload your own dataset and instantly generate bar charts, scatter plots, statistical summaries,
+        regressions, classifications, and more — all automatically.
+    </p>
+    <a href="{{ url_for('index') }}" class="hero-button">Start Generating</a>
+</section>
+    
+    
+</body>
+</html>

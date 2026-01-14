@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification Graph</title>
+    <link href="{{url_for('static', filename='css/style.css')}}"
+    rel="stylesheet"/>
+</head>
+<body>
+    <h1>Classification Graph</h1>
+    <img src="data:image/png;base64,{{ plot_data }}" alt="Classification Graph">
+    <h3>Your Point is Predicted to be in Class {{ prediction }}</h3>
+</body>
+</html>

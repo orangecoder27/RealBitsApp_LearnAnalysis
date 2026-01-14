@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Regression Data</title>
+    <link href="{{url_for('static', filename='css/style.css')}}"
+    rel="stylesheet"/>
+</head>
+<body>
+    <h1>Enter Regression Data</h1>
+    <form action = '/regressiongraph'>
+    <table>
+        
+        <tr>
+            <th>X</th>
+            <th>Y</th>
+        </tr>
+        <tr>
+            <td><input type="text", name="x1", id="x1", placeholder="X1"/></td>
+            <td><input type="text", name="y1", id="y1", placeholder="Y1"/></td>
+        </tr>
+        <tr>
+            <td><input type="text", name="x2", id="x2", placeholder="X2"/></td>
+            <td><input type="text", name="y2", id="y2", placeholder="Y2"/></td>
+        </tr>
+        <tr>
+            <td><input type="text", name="x3", id="x3", placeholder="X3"/></td>
+            <td><input type="text", name="y3", id="y3", placeholder="Y3"/></td>
+        </tr>
+        <tr>
+            <td><input type="text", name="x4", id="x4", placeholder="X4"/></td>
+            <td><input type="text", name="y4", id="y4", placeholder="Y4"/></td>
+        </tr>
+        <tr>
+            <td><input type="text", name="x5", id="x5", placeholder="X5"/></td>
+            <td><input type="text", name="y5", id="y5", placeholder="Y5"/></td>
+        </tr>
+        <tr>
+            <td><input type="text", name="x6", id="x6", placeholder="X6"/></td>
+            <td><input type="text", name="y6", id="y6", placeholder="Y6"/></td>
+        </tr>
+        <tr>
+            <td><input type="text", name="x7", id="x7", placeholder="X7"/></td>
+            <td><input type="text", name="y7", id="y7", placeholder="Y7"/></td>
+        </tr>
+        <tr>
+            <td><input type="text", name="x8", id="x8", placeholder="Point to Predict"/></td>
+            <td><input type="text", name="y8", id="y8", placeholder="Point to Predict"/></td>
+        </tr>
+    
+    </table>
+    <button type="submit">Submit</button>
+    </form>
+    
+    
+</body>
+</html>

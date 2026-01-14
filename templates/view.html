@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Generate Analyses: {{ filename }} - LearnAnalysis</title>
+    <link href="{{ url_for('static', filename='css/style2.css') }}" rel="stylesheet"/>
+    <link href="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.css" rel="stylesheet" type="text/css">
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-center">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Learn Analyses ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="{{ url_for('central_basket') }}">Learn Central Tendencies</a></li>
+                <li><a href="{{ url_for('central_health') }}">Learn Bar Graphs & Pie Charts</a></li>
+                <li><a href="{{ url_for('scatter_line_hist') }}">Learn Scatter Plot, Line Graph & Histogram</a></li>
+                <li><a href="{{ url_for('regression_classification') }}">Learn Regression & Classification</a></li>
+            </ul>
+        </li>
+
+        <li><a href="{{ url_for('index') }}">Generate Analyses</a></li>
+        <li><a href="{{ url_for('quiz') }}">Quiz Yourself</a></li>
+    </ul>
+</nav>
+    <h1>Preview of {{ filename }}</h1>
+    <p>
+        This is how our system perceives your file. If it's incorrect please edit your file and try again. Remember, the 
+        first row in the CSV file should have column names. We recommend that your CSV file has 10 columns at most.
+        Once your CSV data appears as needed, proceed to generate charts below.
+    </p>
+
+    {% if table_html %}
+        {{ table_html|safe }}
+    {% endif %}
+
+    <br>
+    <div style="text-align: center;">
+    <a href="{{ url_for('index') }}" class="hero-button" >Back to File Upload</a>
+    </div>
+    <br><br>
+    <p>
+        Now that you've uploaded your CSV file, it's time to start generating data analyses and visualizations! For each of the 
+        sections, enter the column you want to generate analyses for. None of the boxes are mandatory, but in each box, all fields 
+        must be filled. When you're done entering the column names, press the 'Generate All Charts' button to get your analyses and 
+        visualizations.
+    </p>
+
+<h2>Generate Charts</h2>
+{% if error %}
+    <p id="error-msg" style="color:red;">{{ error }}</p>
+    <script>
+        setTimeout(function() {
+            const errorDiv = document.getElementById('error-msg');
+            if (errorDiv) errorDiv.style.display = 'none';
+        }, 10000);
+    </script>
+{% endif %}
+<form method="POST" id="form">
+<div class="single-col">
+
+    <!-- Central Tendencies -->
+    <div class="single-box" id="results_start">
+        <h3>Central Tendencies</h3>
+        <label>Enter numerical column:</label>
+        <input type="text" name="central">
+
+        {% if mean or median or mode %}
+        <div class="output-box">
+            {% if mean %}<p><b>Mean:</b> {{ mean|safe }}</p>{% endif %}
+            {% if median %}<p><b>Median:</b> {{ median|safe }}</p>{% endif %}
+            {% if mode %}<p><b>Mode:</b> {{ mode|safe }}</p>{% endif %}
+        </div>
+        {% endif %}
+        {% if central_error %}
+        <p id="error-msg_central" style="color:red;">{{ central_error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg_central');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+        {% endif %}
+    </div>
+
+    <!-- Bar + Pie -->
+    <div class="single-box">
+        <h3>Bar & Pie Charts</h3>
+        <label>Categorical column:</label>
+        <input type="text" name="column">
+
+        {% if bar_div or pie_div %}
+        <div class="output-box">
+            {% if bar_div %}<h4>Bar Chart</h4>{{ bar_div|safe }}{% endif %}
+            {% if pie_div %}<h4>Pie Chart</h4>{{ pie_div|safe }}{% endif %}
+        </div>
+        {% endif %}
+        {% if bar_error %}
+        <p id="error-msg_bar" style="color:red;">{{ bar_error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg_bar');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+        {% endif %}
+    </div>
+
+    <!-- Scatter Plot -->
+    <div class="single-box">
+        <h3>Scatter Plot</h3>
+        <label>X Column:</label>
+        <input type="text" name="x_column">
+        <label>Y Column:</label>
+        <input type="text" name="y_column">
+
+        {% if scatter_div %}
+        <div class="output-box">
+            {{ scatter_div|safe }}
+        </div>
+        {% endif %}
+        {% if scatter_error %}
+        <p id="error-msg_scatter" style="color:red;">{{ scatter_error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg_scatter');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+        {% endif %}
+    </div>
+
+    <!-- Time Series -->
+    <div class="single-box">
+        <h3>Time Series</h3>
+        <label>Date Column (MM/DD/YYYY):</label>
+        <input type="text" name="line_x_column">
+        <label>Y Column:</label>
+        <input type="text" name="line_y_column">
+
+        {% if line_div %}
+        <div class="output-box">
+            {{ line_div|safe }}
+        </div>
+        {% endif %}
+        {% if time_error %}
+        <p id="error-msg_time" style="color:red;">{{ time_error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg_time');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+        {% endif %}
+    </div>
+
+    <!-- Histogram -->
+    <div class="single-box">
+        <h3>Histogram</h3>
+        <label>Numerical Column:</label>
+        <input type="text" name="hist">
+
+        {% if hist_div %}
+        <div class="output-box">
+            {{ hist_div|safe }}
+        </div>
+        {% endif %}
+        {% if hist_error %}
+        <p id="error-msg_hist" style="color:red;">{{ hist_error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg_hist');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+        {% endif %}
+    </div>
+
+    <!-- Regression + Classification (shared input) -->
+    <div class="single-box">
+        <h3>Regression & Classification</h3>
+
+        <label>X Column:</label>
+        <input type="text" name="reg_x_column">
+
+        <label>Y Column:</label>
+        <input type="text" name="reg_y_column">
+
+        <label>Classification Column:</label>
+        <input type="text" name="knn_column">
+
+        <label>Test X:</label>
+        <input type="text" name="knn_x">
+
+        <label>Test Y:</label>
+        <input type="text" name="knn_y">
+
+        {% if reg_div or knn_div %}
+        <div class="output-box">
+            {% if reg_div %}
+                <h4>Regression</h4>
+                {{ reg_div|safe }}
+                {% if r2 %}
+                <p><b>R-Squared Score: </b>{{ r2|safe }}</p>
+                {% endif %}
+
+
+            {% endif %}
+        </div>
+        <div class="output-box">
+
+            {% if knn_div %}
+                <h4>KNN Classification</h4>
+                {{ knn_div|safe }}
+
+                {% if knn_predicted_class %}
+                <p><b>Predicted Class: </b> {{ knn_predicted_class }}</p>
+                {% endif %}
+                {% if accuracy %}
+                <p><b>Accuracy: </b> {{ accuracy }}</p>
+                {% endif %}
+            {% endif %}
+        </div>
+        {% endif %}
+        {% if reg_error %}
+        <p id="error-msg_reg" style="color:red;">{{ reg_error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg_reg');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+        {% endif %}
+        {% if classification_error %}
+        <p id="error-msg_classification" style="color:red;">{{ classification_error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg_classification');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+        {% endif %}
+    </div>
+    {% if nb_accuracy or dt_accuracy or svm_accuracy %}
+    <h3>Accuracy of Other Classification Techniques <sub>BETA</sub></h3>
+    <div class="output-box">
+        {% if nb_accuracy %}<p><b>Naive Bayes Classifier Accuracy:</b> {{ nb_accuracy|safe }}</p>{% endif %}<br>
+        {% if dt_accuracy %}<p><b>Decision Tree Classifier Accuracy:</b> {{ dt_accuracy|safe }}</p>{% endif %}<br>
+        {% if svm_accuracy %}<p><b>Support Vector Machine Classifier Accuracy:</b> {{ svm_accuracy|safe }}</p>{% endif %}<br>
+    </div>
+    {% endif %}
+    {% if accuracy_error %}
+    <p id="error-msg_accuracy" style="color:red;">{{ accuracy_error }}</p>
+    <script>
+        setTimeout(function() {
+            const errorDiv = document.getElementById('error-msg_accuracy');
+            if (errorDiv) errorDiv.style.display = 'none';
+        }, 10000);
+    </script>
+    {% endif %}
+
+</div>
+
+<button type="submit" class="generate-btn">Generate All Charts</button>
+</form>
+
+
+
+    </form>
+
+    {% if error %}
+        <p id="error-msg" style="color:red;">{{ error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+    {% endif %}
+
+    
+    {% if charts_generated %}
+    <script>
+        window.onload = function() {
+            document.getElementById("results_start")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+    </script>
+    {% endif %}
+    
+
+    <!-- Bokeh scripts must come AFTER the divs -->
+    {% if bar_script %}
+        {{ bar_script|safe }}
+    {% endif %}
+    
+    {% if pie_script %}
+        {{ pie_script|safe }}
+    {% endif %}
+    
+    {% if scatter_script %}
+        {{ scatter_script|safe }}
+    {% endif %}
+    
+    {% if line_script %}
+        {{ line_script|safe }}
+    {% endif %}
+
+    {% if hist_script %}
+        {{ hist_script|safe }}
+    {% endif %}
+
+    {% if reg_script %}
+        {{ reg_script|safe }}
+    {% endif %}
+
+    {% if knn_script %}
+        {{ knn_script|safe }}
+    {% endif %}
+
+    
+</body>
+</html>

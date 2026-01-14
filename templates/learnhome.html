@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Various Analyses</title>
+    <link href="{{url_for('static', filename='css/style.css')}}"
+    rel="stylesheet"/>
+</head>
+<body>
+    <h1>Learn Various Analyses</h1>
+    <p>For your learning experience to be made simpler and cohesive, we opted for the use of storylines. In a storyline, 
+        an over arching theme will relate all your learning subjects, making for more relevant and informed learning. 
+        You'll have the choice of two storylines - <strong>Sports (Basketball) or Healthcare</strong>. Choose the storyline
+        of the two that excites you more!
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th class="left-column">Sports</th>
+                <th class="right-column">Healthcare</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left-column"><a href="{{url_for('central_basket')}}">Learn Central Tendencies</a></td>
+                <td class="right-column"><a href="{{url_for('central_health')}}">Learn Central Tendencies</a></td>
+            </tr>
+        </tbody>
+    
+</body>
+</html>

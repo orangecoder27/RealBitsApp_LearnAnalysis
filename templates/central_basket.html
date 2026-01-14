@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Tendencies - LearnAnalysis</title>
+    <link href="{{url_for('static', filename='css/style2.css')}}"
+    rel="stylesheet"/>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-center">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Learn Analyses ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="{{ url_for('central_basket') }}">Learn Central Tendencies</a></li>
+                <li><a href="{{ url_for('central_health') }}">Learn Bar Graphs & Pie Charts</a></li>
+                <li><a href="{{ url_for('scatter_line_hist') }}">Learn Scatter Plot, Line Graph & Histogram</a></li>
+                <li><a href="{{ url_for('regression_classification') }}">Learn Regression & Classification</a></li>
+            </ul>
+        </li>
+
+        <li><a href="{{ url_for('index') }}">Generate Analyses</a></li>
+        <li><a href="{{ url_for('quiz') }}">Quiz Yourself</a></li>
+    </ul>
+</nav>
+    <h1>Central Tendencies</h1>
+    <h2>Mean</h2>
+    <p>You're a team manager and it's up to you to find out who are the highly consistent stars in the basketball league.
+        There are of course several statistics you could use, but you've been tasked with hiring a player that scores more points.
+        So, how would you go about doing this search? You could just check who had the highest points per game last season, but 
+        what if that year was a fluke year or a year with unprecedented conditions? In such a case, it would be better to take a bunch of
+        years' data and find a single value that summarises this data.
+    </p>
+    <p>
+        To do so, we can use a statistic called the mean. The mean refers to the sum total of values divided by the number of values.
+        It basically tells us what the exact central point of a bunch of values would be when taken on average. In fact, mean is also
+        refered to as average. Mean is useful in summarizing values and can also be used for comparison (since mean standardizes a value).
+    </p>
+    <p>
+        Let's take a look at Lebron's scoring data:
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Season</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row['Season'] }}</td>
+                <td>{{ row['PTS'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>Data From BasketballReference</p>
+    <p>
+        Now, let's understand what mean is. Mean takes the sum total of values and divides it by the number of values. It can be
+        understood with this formula:
+    </p>
+    <img src="{{ url_for('static', filename='images/mean.png') }}" alt="Mean Formula" width="800">
+
+    <p>We've taken Lebron's scoring data from the past 5 seasons. We can also see his Points per game in each season.
+        The points per game metric varies for each season and thus, it would be better to use the mean to summarise the data.
+        When we add up the values, we get 134.3. Dividing this by the number of seasons, we get the mean as 26.86. So this number tells 
+        us that on average, Lebron has scored 26.86 points per game in his career so far. This is a good summarization of his career,
+        and can also be used in comparison.
+    </p>
+    <img src="{{ url_for('static', filename='images/mean_formula.gif') }}" alt="Mean Animation" width="800">
+
+    <p>
+        Now, one could point to the fact that the mean is easily subject to bias, because in case there was one season where, Lebron
+        scored an extremely low number of points, his average (mean) score would drop significantly. To deal with this, we use another 
+        statistic that's more robust to outliers, called median.
+    </p>
+    <h2>Median</h2>
+    <p>
+        Median refers to the central value of the data. That is, when the data is sorted in ascending/descending order, the median is 
+        the middle value of this sorted data. It's calculated as follows:
+    </p>
+    <img src="{{ url_for('static', filename='images/median.png') }}" alt="Median Formula" width="800">
+
+    <p>
+        Median is very useful in the case where there are extremely high or low values (called outliers), which have occured by chance and
+        aren't actually indicative of our data. Since median takes the central value of our sorted data, it doesn't consider those
+        outliers.
+    </p>
+    <p>
+        Using our example data from above, if we sorted our points per game values (in ascending order), we'd get the order as -
+        24.4, 25.0, 25.7, 28.9, 30.3. Now the median value of this data is that which is in the 3rd position (since there are 5 values).
+        So, the median of this data would be 25.7 points per game.
+    </p>
+    <img src="{{ url_for('static', filename='images/median_formula.gif') }}" alt="Median Animation" width="800">
+
+    <h2>Mode</h2>
+    <p>
+        Finally, let's talk about one more measure of central tendency. The mode tells us the most frequently occuring value in the data,
+        which is useful for when we want to know what is the most common instance in our data set. What sets mode apart from the other 
+        measures of central tendency is that mode works with non-numerical data too (take the most common category name).
+    </p>
+    <img src="{{ url_for('static', filename='images/mode.png') }}" alt="Mode Formula" width="800">
+
+    <p>
+        If we converted our points per game data into whole numbers (just removing the decimal, no rounding), we'd get the data as -
+        25, 30, 28, 25, 24. In this data, we can see that most values (30, 28 and 24) occur once, but 25 occurs twice. Since 25 is the 
+        most frequently occuring value in our data, it is the mode.
+    </p>
+    <img src="{{ url_for('static', filename='images/mode_formula.gif') }}" alt="Mode Animation" width="800">
+
+    <h2>TRY IT YOURSELF!</h2>
+    <form method="POST">
+    <div style="margin-bottom: 15px;">
+        <label for="cent">Enter Comma Seperated Numerical Data: </label>
+        <input type="text" name="cent" id="cent" required>
+    </div>
+    <button type="submit">Submit Data</button>
+    </form>
+    <div id="results" class="results-wrapper">
+    {% if error %}
+        <p id="error-msg" style="color:red;">{{ error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+    {% endif %}
+    
+
+    {# Data box on top #}
+    {% if data %}
+    <div class="data-box result-box">
+        <h3 class="box-title">Data</h3>
+        <div class="box-content">{{ data|safe }}</div>
+    </div>
+    {% endif %}
+
+    {# Row of three small stat boxes below #}
+    <div class="stats-row">
+        {% if mean %}
+        <div class="stat-box result-box">
+            <h3 class="box-title">Mean</h3>
+            <div class="box-content">{{ mean|safe }}</div>
+        </div>
+        {% endif %}
+
+        {% if median %}
+        <div class="stat-box result-box">
+            <h3 class="box-title">Median</h3>
+            <div class="box-content">{{ median|safe }}</div>
+        </div>
+        {% endif %}
+
+        {% if mode %}
+        <div class="stat-box result-box">
+            <h3 class="box-title">Mode</h3>
+            <div class="box-content">{{ mode|safe }}</div>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+    {% if (mean is not none and median is not none and mode is not none) or error %}
+    <script>
+        window.onload = function() {
+            document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+    </script>
+    {% endif %}
+
+</body>
+</html>

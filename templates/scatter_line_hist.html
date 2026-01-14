@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scatter Plot, Line Graph, Histogram - LearnAnalysis</title>
+    <link href="{{url_for('static', filename='css/style2.css')}}"
+    rel="stylesheet"/>
+    <link href="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.css" rel="stylesheet" type="text/css">
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-center">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Learn Analyses ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="{{ url_for('central_basket') }}">Learn Central Tendencies</a></li>
+                <li><a href="{{ url_for('central_health') }}">Learn Bar Graphs & Pie Charts</a></li>
+                <li><a href="{{ url_for('scatter_line_hist') }}">Learn Scatter Plot, Line Graph & Histogram</a></li>
+                <li><a href="{{ url_for('regression_classification') }}">Learn Regression & Classification</a></li>
+            </ul>
+        </li>
+
+        <li><a href="{{ url_for('index') }}">Generate Analyses</a></li>
+        <li><a href="{{ url_for('quiz') }}">Quiz Yourself</a></li>
+    </ul>
+</nav>
+    <h1>Scatter Plot, Line Graph and Histogram</h1>
+    <p>
+        Let's continue using Lebron's scoring data, but this time, we want to use numerical values. Hence, we're using two new columns -
+        Two Pointers Attempted and Two Pointers Scored, indicating how many two point shots Lebron attempted on average in a game and how
+        many of those attempts he scored on average. There are bunch of analyses we can do with this data, including finding the 
+        correlation, trends and frequency counts, using scatter plots, line graphs and histograms, respectively.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Season</th>
+                <th>2 Pointers Attempted</th>
+                <th>2 Pointers Scored</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row['Season'] }}</td>
+                <td>{{ row['2PA'] }}</td>
+                <td>{{ row['2P'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>Data From BasketballReference</p>
+    <h2>Scatter Plot</h2>
+    <p>
+        Say we want to find if a correlation exists between two features. In other words, taking two columns of our data, we want to
+        see if one is influenced by the other. To do so, we'd use a scatter plot, a figure which plots one feature against another to
+        visualize if a correlation exists between them. We plot the scatter plot using one column's data as the x-axis and the other as
+        the y-axis.    
+    </p>
+    <video autoplay loop muted playsinline width="800">
+        <source src="{{ url_for('static', filename='videos/scatter_plot_tutorial.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p>
+        Looking at the graph, we can see that there is some correlation between the two fields. The greater number of 2 pointers attempted,
+        the greater number of 2 pointers scored. This is further indicated by the line showing the overall trend (more info in Regression).
+        So by using a scatter plot, we learn how closely related two columns are. For example, if the points were plotted haphazardly,
+        we'd say there is no visible correlation.
+    </p>
+    <h2>Line Graph</h2>
+    <p>
+        We saw a line being created that summarises the overall pattern, but what if we wanted to get an exact trend line. In this
+        case, we'd plot the points as we did in the scatter plot, but then connect them to form a line graph. Please note that we're
+        plotting points in acending order of 2 Pointers Attempted for easier understanding.
+    </p>
+    <video autoplay loop muted playsinline width="800">
+        <source src="{{ url_for('static', filename='videos/line_graph_tutorial.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p>
+        From the line graph, we get further clarity of the upwards trend of the data, although this jagged curve may be difficult
+        for some to interpret.
+    </p>
+    <p>
+        One major point to note is that line graphs are actual mainly used in a different circumstance where they are called 
+        Time-Series graphs. In this case, we plot a time period on the x-axis and a numerical value in the y-axis to show how the
+        variable in the y-axis changes over time.
+    </p>
+    <video autoplay loop muted playsinline width="800">
+        <source src="{{ url_for('static', filename='videos/time_series_tutorial.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <h2>Histogram</h2>
+    <p>
+        Now, we move on to a different kind a data visualization called the histogram. A histogram is used to denote the frequency of
+        data values in our dataset. In other words it tells us how often a certain number occurs. But what makes a histogram different 
+        from a bar chart is that it can be used to keep count of continuous numerical data.
+    </p>
+    <p>
+        Take a look at out 2 pointers scored data. If we were to keep a seperate count for each number exactly, we would end up
+        having one bar per number.So instead, we'll put the data into bins which will encapsulate a bunch of numerical values. As 
+        you can see in the video below, we're putting the 2 Points Scored data into the bins 7.0-7.5, 7.5-8.0, 8.0-8.5 and 8.5-9.0.
+    </p>
+    <p>
+        What do we do if we have a number that lies in two intervals. For example, in the 2023-24 season, Lebron averaged 7.5 
+        Two Pointers Scored. Do we put this in 7.0-7.5 or 7.5-8.0? In such a instance, we'd put it in the bin with the greater number
+        in its interval, which in this case is 7.5-8.0.
+    </p>
+    <video autoplay loop muted playsinline width="800">
+        <source src="{{ url_for('static', filename='videos/histogram_tutorial.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p>
+        As we can see, the 8.5-9.0 bin has the highest frequency (4). Hopefully you can notice that this bin is the 'mode' of
+        our data and we can use this conclusion for future analyses.
+    </p>
+    <h2>TRY IT YOURSELF!</h2>
+    <form method="POST" id="form">
+        <div style="margin-bottom: 15px;">
+            <label for="scatter_x">Enter Comma Seperated Numerical Data (for x-axis): </label>
+            <input type="text" name="scatter_x" id="scatter_x">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label for="scatter_y">Enter Comma Seperated Numerical Data (for y-axis): </label>
+            <input type="text" name="scatter_y" id="scatter_y">
+        </div>
+        <button type="submit">Submit Data</button>
+    </form>
+    <!-- Scatter Plot Section -->
+    {% if scatter_div %}
+        <h3>Scatter Plot</h3>
+        <div id="scatter-chart" class="chart-container">
+            {{ scatter_div|safe }}
+        </div>
+    {% endif %}
+
+    <!-- Line Graph Section -->
+    {% if line_div %}
+        <h3>Line Graph</h3>
+        <div id="line-chart" class="chart-container">
+            {{ line_div|safe }}
+        </div>
+    {% endif %}
+
+    <!--Histogram Section -->
+    {% if hist_div %}
+        <h3>Histogram</h3>
+        <div id="histogram" class="chart-container">
+            {{ hist_div|safe }}
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <p id="error-msg" style="color:red;">{{ error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+    {% endif %}
+
+    <!-- Bokeh scripts must come AFTER the divs -->
+    {% if scatter_script %}
+        {{ scatter_script|safe }}
+    {% endif %}
+    
+    {% if line_script %}
+        {{ line_script|safe }}
+    {% endif %}
+
+    {% if hist_script %}
+        {{ hist_script|safe }}
+    {% endif %}
+    {% if (scatter_div is not none and scatter_script is not none and line_div is not none and line_script is not none and hist_div is not none and hist_script is not none) or error %}
+    <script>
+        window.onload = function() {
+            document.getElementById("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+    </script>
+    {% endif %}
+</body>
+</html>

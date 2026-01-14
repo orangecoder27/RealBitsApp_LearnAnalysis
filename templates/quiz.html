@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Yourself! - LearnAnalysis</title>
+    <link href="{{url_for('static', filename='css/style2.css')}}"
+    rel="stylesheet"/>
+    <link href="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.css" rel="stylesheet" type="text/css">
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-center">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Learn Analyses ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="{{ url_for('central_basket') }}">Learn Central Tendencies</a></li>
+                <li><a href="{{ url_for('central_health') }}">Learn Bar Graphs & Pie Charts</a></li>
+                <li><a href="{{ url_for('scatter_line_hist') }}">Learn Scatter Plot, Line Graph & Histogram</a></li>
+                <li><a href="{{ url_for('regression_classification') }}">Learn Regression & Classification</a></li>
+            </ul>
+        </li>
+
+        <li><a href="{{ url_for('index') }}">Generate Analyses</a></li>
+        <li><a href="{{ url_for('quiz') }}">Quiz Yourself</a></li>
+    </ul>
+</nav>
+<h1>Quiz Yourself!</h1>
+<p>
+    Use this page once you've studied all the material provided by LearnAnalysis. This page generates random questions related to
+    the topics you've learned. Test yourself to see if you have fully understood the concepts!
+</p>
+<h2>Topic: {{ qtype }}</h2>
+<div class="feature-card" style="margin: 0 auto;">
+<p id="question">{{ question }}</p>
+</div>
+
+<form method="POST">
+    <input type="hidden" name="correct_answer" value="{{ answer }}">
+    <input type="text" name="user_answer" placeholder="Your answer">
+    <button type="submit">Submit</button>
+</form>
+
+{% if quiz_error %}
+    <p id="error-msg_quiz" style="color:red;">{{ quiz_error }}</p>
+    <script>
+        setTimeout(function() {
+            const errorDiv = document.getElementById('error-msg_quiz');
+            if (errorDiv) errorDiv.style.display = 'none';
+        }, 10000);
+    </script>
+{% endif %}
+
+{% if is_correct is not none %}
+    {% if is_correct %}
+        <h1 style="color:green;">Correct!</h1>
+    {% else %}
+        <h1 style="color:red;">Incorrect. Correct answer: {{ correct_answer }}</h1>
+    {% endif %}
+{% endif %}
+</body>
+</html>

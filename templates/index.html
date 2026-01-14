@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Data - LearnAnalysis</title>
+    <link href="{{url_for('static', filename='css/style2.css')}}"
+    rel="stylesheet"/>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-center">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Learn Analyses ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="{{ url_for('central_basket') }}">Learn Central Tendencies</a></li>
+                <li><a href="{{ url_for('central_health') }}">Learn Bar Graphs & Pie Charts</a></li>
+                <li><a href="{{ url_for('scatter_line_hist') }}">Learn Scatter Plot, Line Graph & Histogram</a></li>
+                <li><a href="{{ url_for('regression_classification') }}">Learn Regression & Classification</a></li>
+            </ul>
+        </li>
+
+        <li><a href="{{ url_for('index') }}">Generate Analyses</a></li>
+        <li><a href="{{ url_for('quiz') }}">Quiz Yourself</a></li>
+    </ul>
+</nav>
+    <h1>Upload CSV File</h1>
+    <p>
+        Upload a CSV file for generating data analyses. We recommend a CSV file that has both numerical and categorical columns.
+        Once you've upload your file, it should appear in the table below. Here, you can click 'Generate Analyses' to go to the next 
+        page so that you can start creating visualizations and analyses for your data.
+    </p>
+
+    
+    {% if error %}
+        <p id="error-message" style="color: red;">{{ error }}</p>
+        <script>
+            setTimeout(function() {
+                var errorMsg = document.getElementById('error-message');
+                if (errorMsg) { errorMsg.style.display = 'none'; }
+            }, 5000);
+        </script>
+    {% endif %}
+
+    <form action="{{ url_for('upload_file') }}" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".csv">
+        <button type="submit">Upload</button>
+    </form>
+    <div id="files">
+    <h2>Uploaded Files</h2>
+    <table id="uploadedfiles">
+        {% if files %}
+        <thead>
+        <tr>
+            <th>Filename</th>
+            <th>Download File</th>
+            <th>Generate Analyses</th>
+        </tr>
+        </thead>
+            {% for file in files %}
+                <tr>
+                    <td>{{ file }} </td>
+                    <td><a href="{{ url_for('download_file', filename=file) }}"><u>DOWNLOAD</u></a></td>
+                    <td><a href="{{ url_for('view_file', filename=file) }}"><strong><u>GENERATE ANALYSES</u></strong></a></td>
+                </tr>
+            {% endfor %}
+        {% else %}
+        <thead>
+        <tr>
+            <th>No files uploaded yet.</th>
+        </tr>
+        </thead>
+        {% endif %}
+    </table>
+    </div>
+
+    <!----
+    <h1>Generate Analyses</h1>
+    
+    <form action="/weather">
+        <input type="text", name="city", id="city", placeholder="Enter a City"/>
+        <button type="submit">Submit</button>
+    </form>
+    
+    <a href="{{url_for('bar_data')}}">Generate A Bar Chart</a>
+    <a href="{{url_for('pie_data')}}">Generate A Pie Chart</a>
+    <a href="{{url_for('line_data')}}">Generate A Line Graph</a>
+    <a href="{{url_for('scatter_data')}}">Generate A Scatter Plot</a>
+    <a href="{{url_for('regression_data')}}">Generate A Regression</a>
+    <a href="{{url_for('classification_data')}}">Generate A Classification</a>
+    --->
+    
+</body>
+</html>

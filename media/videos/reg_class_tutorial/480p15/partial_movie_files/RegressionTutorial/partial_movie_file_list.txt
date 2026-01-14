@@ -1,0 +1,13 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/1185818338_3899560655_223132457.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_3394500337_1323121707.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_1589607557_3304120230.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_3394500337_1746377698.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_1346301277_218351034.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_3394500337_70108790.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_1694216570_3093473794.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_3394500337_1140569401.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_1519241395_2062246034.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_4217992463_2739216617.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_2120121661_3403303853.mp4'
+file 'file:C:/Users/Admin/Desktop/bitsapp/media/videos/reg_class_tutorial/480p15/partial_movie_files/RegressionTutorial/624642324_206138768_3669272938.mp4'

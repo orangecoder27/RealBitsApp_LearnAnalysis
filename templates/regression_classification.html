@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regression and Classification - LearnAnalysis</title>
+    <link href="{{url_for('static', filename='css/style2.css')}}"
+    rel="stylesheet"/>
+    <link href="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.css" rel="stylesheet" type="text/css">
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-center">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Learn Analyses ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="{{ url_for('central_basket') }}">Learn Central Tendencies</a></li>
+                <li><a href="{{ url_for('central_health') }}">Learn Bar Graphs & Pie Charts</a></li>
+                <li><a href="{{ url_for('scatter_line_hist') }}">Learn Scatter Plot, Line Graph & Histogram</a></li>
+                <li><a href="{{ url_for('regression_classification') }}">Learn Regression & Classification</a></li>
+            </ul>
+        </li>
+
+        <li><a href="{{ url_for('index') }}">Generate Analyses</a></li>
+        <li><a href="{{ url_for('quiz') }}">Quiz Yourself</a></li>
+    </ul>
+</nav>
+    <h1>Regression and Classification</h1>
+    <p>
+        What we've learnt so far are analyses telling us what's going on currently, which is good to get a summarization and 
+        understanding of the ongoing situation. However, data analytics also involves predicting what will happen in the future
+        based on the present data. For predicting future outcomes, we make use of two methods - Regression and Classification.
+    </p>
+    <h2>Regression</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Season</th>
+                <th>2 Pointers Attempted</th>
+                <th>2 Pointers Scored</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row['Season'] }}</td>
+                <td>{{ row['2PA'] }}</td>
+                <td>{{ row['2P'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>Data From BasketballReference</p>
+    <p>
+        Regression is used to predict continuous data. It does so by taking the 'average' of all the data points. However, in this case,
+        the average doesn't refer to the mean, rather a line that summarizes all of our data points. Let's see how the regression line is 
+        formed.
+    </p>
+    <video autoplay loop muted playsinline width="800">
+        <source src="{{ url_for('static', filename='videos/regression_tutorial.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p>
+        As you can see, the line gives a good representation of all the data points. But how did we draw such a line? We did so by 
+        building the line that has the least total distance (or error) from the data points. This line is calculated by iteratively 
+        optimizing the slope and y-intercept of the line.
+    </p>
+    <p>
+        So now how can we use this regression? Well let's say we wanted to predict how many 2 Pointers Lebron would score given he 
+        attempted 15 pointers. To do see, we'd see what the y-coordinate of our line would be with the x-coordinate as 15, which in 
+        this case would be 8.83. Thus, if Lebron attempted 15 2 pointers per game in a season, we'd predict that he would score 8.83 of them.
+    </p>
+    <p>
+        Now we would also need a way to quantify our regression, that, we want to see how well the regression line fits that given data.
+        To do so, we'll be using R-Squared Score. This metric tells us how well our regression line represents our data. An R-Squared score of 
+        1 indicates a perfect fit, while an R-Squared Score 0 or below means a bad fit. Although we won't teach you how it's computed, it's 
+        good to keep in mind.
+    </p>
+    
+    <h2>Classification</h2>
+    <p>
+        Classification is used to group data into one of a bunch of predetermined categories, based on the data provided. For example,
+        given an animal that gives birth (doesn't lay eggs), is grey and has tusks, we would classify it as an elephant. Similarly, we
+        want our machine to make the same reasoning to classify a certain point based on past data.       
+    </p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Season</th>
+                <th>Position</th>
+                <th>Points</th>
+                <th>Assists</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row['Season'] }}</td>
+                <td>{{ row['Pos'] }}</td>
+                <td>{{ row['PTS'] }}</td>
+                <td>{{ row['AST'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>Data From BasketballReference</p>
+    <p>
+        Looking at the data provided, we want to preict Lebron's position based on his points and assists. How are we going to
+        go about this? To do so, we'll plot all the points, keeping their position in mind and then, when we need to predict the position 
+        of a new point, we do so by choosing the the label of the two closests points to our new point. In case these two points have 
+        different labels, we'll assume that the label of our new point is the same label of the point that's closer.
+    </p>
+    <video autoplay loop muted playsinline width="800">
+        <source src="{{ url_for('static', filename='videos/classification_tutorial.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p>
+        In our case, we have chosen to predict Lebron's position if he were to scored 27 points and give out 8.5 assists. Here we can see
+        that the nearest points to (27, 8.5) are (26.4, 8.7) and (27.3, 8.3), which are both labelled 'SF'. Thus our point would get the 
+        SF label too.
+    </p>
+    <p>
+        Note that we've chosen the two nearest points. We say that k=2 in this K nearest neighbours classification. However, we can 
+        choose k to be a different number. Whatever that case, our new point will be labelled based on the majority label of the k 
+        nearest points.
+    </p>
+    <p>
+        Now how can we check how good our prediction is? That is, how can we check how good our classification model is at correctly 
+        classifying data points. To do so, we'll use a metric called accuracy. Before dealing with predicting new points, we check how 
+        the model performs on our current data. We split the model into train and test data, train the model with the training data and 
+        test the model with the test data. Using the test data, we can determine our accuracy. Accuracy refers to the fraction of 
+        number of correct predictions over the number of predictions. Although we won't show the exact computtation here, it's a good 
+        statistic to measure how well your model is at classifying data points.
+    </p>
+    
+    
+    
+    
+    <h2>TRY IT YOURSELF!</h2>
+    <form method="POST" id="form">
+        <div style="margin-bottom: 15px;">
+            <label for="reg_x">Enter Comma Seperated X-Axis Numerical Data: </label>
+            <input type="text" name="reg_x" id="reg_x">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label for="reg_y">Enter Comma Seperated Y-Axis Numerical Data: </label>
+            <input type="text" name="reg_y" id="reg_y">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label for="categories">Enter Comma Seperated Categories of Data (In numbers): </label>
+            <input type="text" name="categories" id="categories">
+        </div>
+        <button type="submit">Submit Data</button>
+    </form>
+    <!--Regression Section -->
+    {% if reg_div %}
+        <h3>Regression</h3>
+        <div id="regression" class="chart-container">
+            {{ reg_div|safe }}
+        </div>
+    {% endif %}
+
+    <!--Classification Section-->
+    {% if knn_div %}
+        <h3>KNN Classification</h3>
+        <div id="classification" class="chart-container">
+            {{ knn_div|safe }}
+        </div>
+    {% endif %}
+
+    <!-- Bokeh scripts must come AFTER the divs -->
+    {% if reg_script %}
+        {{ reg_script|safe }}
+    {% endif %}
+
+    {% if knn_script %}
+        {{ knn_script|safe }}
+    {% endif %}
+
+    {% if knn_predicted_class %}
+        <h4>Predicted Class: <span style="color:blue;">{{ knn_predicted_class }}</span></h4>
+    {% endif %}
+    {% if error %}
+        <p id="error-msg" style="color:red;">{{ error }}</p>
+        <script>
+            setTimeout(function() {
+                const errorDiv = document.getElementById('error-msg');
+                if (errorDiv) errorDiv.style.display = 'none';
+            }, 10000);
+        </script>
+    {% endif %}
+    {% if (reg_div is not none and reg_script is not none and knn_div is not none and knn_script is not none) or error %}
+    <script>
+        window.onload = function() {
+            document.getElementById("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+    </script>
+    {% endif %}
+    
+</body>
+</html>

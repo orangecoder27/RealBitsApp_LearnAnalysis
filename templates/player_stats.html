@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Analyses</title>
+    <link href="{{url_for('static', filename='css/style.css')}}"
+    rel="stylesheet"/>
+</head>
+<body>
+    <h1>View Statistics</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Season</th>
+                <th>Points</th>
+                <th>Assists</th>
+                <th>Rebounds</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row['Season'] }}</td>
+                <td>{{ row['PTS'] }}</td>
+                <td>{{ row['AST'] }}</td>
+                <td>{{ row['TRB'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+        <p>Data From BasketballReference</p>
+        <p>These are the NBA statistics of Lebron James in his career so far. Let's go through what each of these rows mean.</p>
+        <p><strong>Season: </strong>An NBA season goes on for 8 months (approximately), but spans multiple years, both of which
+        are stated here</p>
+        <p><strong>Points: </strong>This indicates the number of points the player scored per game on average in that year's
+        NBA season</p>
+        <p><strong>Assists: </strong>If a player's pass preceeds another player scoring a basket, the pass counted as an assist.
+        This indicates the average number of assists per game for the season.</p>
+        <p><strong>Rebounds: </strong>After the ball touches the basket (be it the backboard or the rim), the first player collect
+        the ball is said to have gotten a rebound. So this indicates the average number of rebounds per game for the season.</p>
+</body>
+</html>
